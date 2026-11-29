@@ -1,4 +1,4 @@
-# Tiny-2.1 Transformer Homework
+# Tiny-2.1 Transformer 
 
 A small character-level Transformer trained on a custom Q&A dataset about Transformers and machine learning.
 
@@ -40,7 +40,7 @@ The model uses character-level tokenization, causal self-attention, RMSNorm, res
 
 ## PC Training
 
-The model was trained locally using PyTorch for approximately 5 minutes.
+The model was trained locally using PyTorch for approximately 4 minutes.
 
 Results:
 
