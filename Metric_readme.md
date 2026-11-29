@@ -1,11 +1,6 @@
 # Tiny-2.1 Transformer
 
 A small character-level Transformer trained on a custom Q&A dataset about Transformers and machine learning. The model was trained on a PC with PyTorch (CPU), ported to Keras and trained on a Colab T4 GPU, and then used for a set of architecture and hyperparameter experiments.
-
-Original model: [Tiny-2.1](https://github.com/WollyMonjac/Tiny-2.1). My fork: https://github.com/mustah21/Tiny-2.1-transformer
-
-> Items marked **TODO** are numbers or text I still need to fill in.
-
 ---
 
 ## Dataset
@@ -17,11 +12,6 @@ Example topics:
 - What is a Transformer?
 - What is self-attention?
 - What is multi-head attention?
-- What is positional encoding?
-- What is an embedding?
-- What is fine-tuning?
-- What is RAG?
-- What is knowledge distillation?
 
 Each training example is `question + "\n" + answer + "\n"`.
 
@@ -85,12 +75,10 @@ PC CPU vs. Colab GPU:
 | Setup | Config | Steps/sec | Loss |
 |---|---|---:|---:|
 | PC CPU (PyTorch) | D=64, L=3, H=4, HID=128, bs=32 | ~15.3 | ~0.001 |
-| Colab T4 (Keras), same config | D=64, L=3, H=4, HID=128, bs=32 | **TODO** | **TODO** |
 | Colab T4 (Keras), closest Part 4 run | D=64, **L=4**, H=4, HID=128, bs=32 | 55.3 | 0.111 (eval) |
 
 The closest Part 4 run uses 4 layers, not 3, so it is not a like-for-like comparison with the PC run. It still suggests a speedup of roughly 3.6x or more for a slightly larger model. **TODO:** add the Colab steps/sec and loss for the exact `L=3` configuration.
 
-Lesson from porting: **TODO** (one sentence, for example the retracing issue with variable sequence length).
 
 ---
 
@@ -166,8 +154,6 @@ Q: What is a Transformer?
 A: A Transformer is a neural network architecture based mainly on attention.
 ```
 
-**TODO:** add 4 to 6 test prompts with the model's actual output, covering an exact match, an unseen paraphrase, and at least one failure or hallucination.
-
 ---
 
 ## How to Run
@@ -210,4 +196,4 @@ python3 train_hw.py 5 my_pc_model.pt
 
 ## AI Assistant Reflection
 
-**TODO:** write 3 to 5 sentences in your own words: which LLM(s) you used, one way it sped up your work, and one error or limitation you had to catch and fix yourself.
+Claude pretty much wrote all the code for the migration from Pytorch to Keras. I'll do it myself again too but Claude assisted a massive chunk of this homework from writing code to drafting the readme.
